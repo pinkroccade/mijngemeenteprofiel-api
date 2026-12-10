@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Mijn Gemeenteprofiel
+  version: 0.1.0-concept
+  description: |
+    **Conceptversie, skelet.** Generieke multitenant service waarin inwoners hun
+    contactgegevens en contactvoorkeuren bewaren, zodat de gemeente weet hoe zij de inwoner
+    kan en mag bereiken. Een tenant is een gemeente, geïdentificeerd door het OIN in het token.
+
+    Dit skelet bevat alleen de gedeelde onderdelen (beveiliging, foutformaat, headers). De
+    resources volgen via de issues in de repository. Begrippen: zie `GLOSSARY.md`.
+  contact:
+    name: PinkRoccade Local Government
+    url: https://github.com/pinkroccade/mijngemeenteprofiel-api
+    email: jarich.ypma@pinkroccade.nl
+  license:
+    name: EUPL-1.2
+    url: https://eupl.eu/1.2/nl
+    x-identifier: EUPL-1.2
+servers:
+  - url: https://api.example.nl/mijngemeenteprofiel/v1
+    description: Voorbeeld-server (placeholder)
+tags:
+  - name: profielen
+    description: Profiel van de inwoner met contactgegevens en contactvoorkeuren.
+security:
+  - oauth2: [profiel.lezen]
+paths: {}
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: |
+        OAuth 2.0 client credentials volgens het NL GOV-profiel. De tenant volgt uit het OIN
+        in het token en nooit uit de request-body.
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.nl/oauth2/token
+          scopes:
+            profiel.lezen: Profielen en contactgegevens raadplegen.
+  headers:
+    API-Version:
+      description: Versie van de API die het antwoord heeft geleverd.
+      schema:
+        type: string
+        example: 0.1.0
+  responses:
+    OngeldigVerzoek:
+      description: Het verzoek is ongeldig.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleem'
+    Onbevoegd:
+      description: Authenticatie ontbreekt of is ongeldig.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleem'
+    Verboden:
+      description: De aanroeper is niet geautoriseerd voor deze actie.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Probleem'
+  schemas:
+    Probleem:
+      type: object
+      description: Foutmelding volgens RFC 9457 (`application/problem+json`).
+      required: [status, title, code]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string
+          description: Stabiele, machineleesbare foutcode.
+          example: profiel-niet-gevonden
