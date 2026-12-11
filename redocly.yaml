@@ -1,0 +1,6 @@
+extends:
+  - recommended
+rules:
+  # Tijdelijk: het skelet bevat gedeelde componenten waar nog geen resources naar verwijzen.
+  # Verwijder deze override zodra de eerste resources er zijn (issue #2).
+  no-unused-components: off
