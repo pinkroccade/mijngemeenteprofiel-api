@@ -2,6 +2,8 @@
 
 Status: voorgesteld
 
+> **Referentie-overweging, niet bindend.** Dit besluit beschrijft hoe een implementatie het BSN kan bewaren. Het is geen onderdeel van het API-contract. Bindend voor elke implementatie zijn de eisen in de spec, bijvoorbeeld dat een BSN nooit in een URL of querystring staat.
+
 De service is niet de bron van het BSN: de mijnomgeving en de taakspecifieke applicaties hebben het al en sturen het mee. Wij bewaren het BSN daarom niet, ook niet versleuteld, maar alleen een HMAC erover. Dat is dataminimalisatie en privacy by design, en een databaselek geeft geen BSN's prijs.
 
 - De HMAC-sleutel is per tenant (OIN), afgeleid uit één master-sleutel per omgeving (HKDF over het OIN) en staat buiten de database (KMS/HSM). Dezelfde persoon heeft per tenant een andere HMAC, zodat profielen niet tussen gemeenten te koppelen zijn.

@@ -1,6 +1,8 @@
 # Datamodel
 
-Concept, ter review. Alle tabellen staan in het schema van één tenant (zie ADR 0002). Het BSN wordt alleen als HMAC bewaard (zie ADR 0001).
+> **Referentie, niet bindend.** Dit conceptuele datamodel is een handreiking voor implementatoren en geen onderdeel van het API-contract. Het contract is de OpenAPI-spec. Hoe een implementatie gegevens opslaat en per tenant scheidt, is aan de implementatie.
+
+Concept, ter review. Het BSN wordt alleen als HMAC bewaard (zie ADR 0001).
 
 ```mermaid
 erDiagram
@@ -74,4 +76,4 @@ erDiagram
 - Een `CONTACTGEGEVEN` bestaat alleen na verificatie. Wachtende gegevens staan in `VERIFICATIEVERZOEK` (met `codeHash`, geen code), kortlevend en verwijderd na succes of verlopen.
 - Verificeert de inwoner een waarde die ook als `BEKEND_CONTACTGEGEVEN` bestaat (zelfde type en waarde), dan verdwijnt het bekende gegeven.
 - `AUDITLOG` bevat nooit contactwaarden of BSN.
-- Tenant-gegevens (OIN, naam) staan buiten de tenant-schema's.
+- Tenant-gegevens (OIN, naam) staan los van de profielgegevens.
