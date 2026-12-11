@@ -38,7 +38,7 @@ Dit initiatief is een **los initiatief zonder formele band** met de Profielservi
 
 ## Gebruik van de spec
 
-De specificatie is [`mijngemeenteprofiel-openapi.yaml`](mijngemeenteprofiel-openapi.yaml) (OpenAPI 3.0.3). **De spec is de norm.** Een implementatie is interoperabel als zij zich aan de spec houdt. Ontwerpkeuzes in de spec zijn bindend. Wat hieronder staat is dat niet.
+De specificatie is [`mijngemeenteprofiel-openapi.yaml`](mijngemeenteprofiel-openapi.yaml) (OpenAPI 3.0.3), ook als [leesbare documentatie](https://pinkroccade.github.io/mijngemeenteprofiel-api/) beschikbaar. **De spec is de norm.** Een implementatie is interoperabel als zij zich aan de spec houdt. Ontwerpkeuzes in de spec zijn bindend. Wat hieronder staat is dat niet.
 
 Een **conformiteitstest** (testsuite) die een implementatie kan draaien, hoort bij de API en is **voorgenomen** (`conformance/` in deze repo, zonder datum). Tot die er is, is de spec zelf het toetsingskader.
 

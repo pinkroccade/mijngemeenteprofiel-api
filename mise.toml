@@ -25,3 +25,11 @@ run = "don-checker validate --standard adr --version {{env.ADR_VERSION}} --input
 [tasks.validate-all]
 description = "Draai alle validaties op de spec"
 depends = ["validate-oas-spec", "validate-nl-api-design-rules"]
+
+[tasks.build-docs]
+description = "Bouw de API-documentatie (Redocly) naar _site/"
+run = [
+  "mkdir -p _site",
+  "redocly build-docs {{env.OAS_SPEC}} --output _site/index.html",
+  "cp {{env.OAS_SPEC}} _site/",
+]
